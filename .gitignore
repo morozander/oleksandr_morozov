@@ -5,11 +5,12 @@ node_modules/
 Thumbs.db
 ehthumbs.db
 build/
+dist/
 #production/
 # Folder config file
 Desktop.ini
 yarn.lock
-package-lock.json
+
 
 # Recycle Bin used on file shares
 $RECYCLE.BIN/

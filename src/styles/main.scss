@@ -1,23 +1,235 @@
-@import "app/common/normalize";
-@import "optional/bottomFooter"; //set page height to 100% and moves mainFooter to bottom.
-@import "optional/mixins"; //set page height to 100% and moves mainFooter to bottom.
+@use 'base' as *;
 
-/* ----Variables--- */
-@import "variables";
-// @import "cssVariables";
+// ---------- Background slider ----------
+.slider {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: $night;
 
-/* ----Fonts--- */
-@import "fonts";
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.45));
+  }
+}
 
-// ----Common-----
-@import "app/common/common";
-@import "app/common/common-blocks";
+.slider__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s linear;
 
-//------Partials-----
-@import "app/partials/header";
-@import "app/partials/footer";
-@import "app/partials/dungeon-quest-rpg";
+  &.is-active {
+    opacity: 1;
+  }
+}
 
+// ---------- Layout ----------
+.page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+}
 
-//-----App-----
-@import "app/homePage";
+// ---------- Card ----------
+.card {
+  margin-top: auto;
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 20px 20px;
+  text-align: center;
+  background: $card-bg;
+  border-radius: $radius;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+
+  @media (min-width: 768px) {
+    max-width: 560px;
+    padding: 36px 32px 24px;
+  }
+}
+
+.card__name {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+
+  @media (min-width: 768px) {
+    font-size: 2.2rem;
+  }
+}
+
+.card__role {
+  margin: 6px 0 22px;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: $ink-soft;
+}
+
+// ---------- Link buttons ----------
+.links {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 48px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: 10px;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    color: #fff;
+    background: $ink;
+    transform: translateY(-1px);
+  }
+}
+
+.link--internal {
+  background: $ink;
+  color: #fff;
+
+  &:hover {
+    background: $accent;
+  }
+}
+
+.link__icon {
+  position: absolute;
+  left: 16px;
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+// ---------- Game ----------
+.game {
+  margin-top: 18px;
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 8px;
+    border-radius: 8px;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: rgb(0 0 0 / 0.06);
+    }
+  }
+}
+
+.game__title {
+  display: inline;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+
+  &::before {
+    content: '▸ ';
+  }
+
+  .game[open] &::before {
+    content: '▾ ';
+  }
+}
+
+#dungeon-quest-rpg {
+  max-width: 100%;
+  max-height: none;
+  margin-top: 8px;
+  padding: 0;
+  text-align: left;
+  background: transparent;
+
+  #text {
+    border-radius: 0 0 6px 6px;
+  }
+
+  #controls {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+// ---------- Quote caption ----------
+.quote {
+  margin: auto 0 0;
+  max-width: 640px;
+  padding: 14px 20px;
+  color: #fff;
+  text-align: center;
+  background: rgb(0 0 0 / 0.55);
+  border-radius: $radius;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+
+  &.is-visible {
+    opacity: 1;
+  }
+}
+
+.quote__text {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+
+  &::before {
+    content: '“';
+  }
+
+  &::after {
+    content: '”';
+  }
+
+  @media (min-width: 768px) {
+    font-size: 1.5rem;
+  }
+}
+
+.quote__cite {
+  margin-top: 6px;
+  font-style: italic;
+  opacity: 0.85;
+
+  &::before {
+    content: '— ';
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider__img,
+  .quote,
+  .link {
+    transition: none;
+  }
+}
