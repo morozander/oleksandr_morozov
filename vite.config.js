@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { imagetools } from 'vite-imagetools';
 import certificates from './src/js/certificates.js';
+import badges, { credlyProfile } from './src/js/badges.js';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmtDate = (iso) =>
@@ -39,7 +40,26 @@ function certificatesHtml() {
     </section>`;
           })
           .join('');
-        return html.replace('<!-- certificates -->', sections);
+        const badgeCards = badges
+          .map(
+            ({ id, name, issuer, date, file }) => `
+        <li class="badge">
+          <a class="badge__link" href="https://www.credly.com/badges/${id}" target="_blank" rel="noopener" title="Verify on Credly">
+            <img class="badge__img" src="${file}" alt="" loading="lazy" decoding="async" width="120" height="120">
+            <span class="badge__title">${esc(name)}</span>
+            <span class="cert__meta">${esc(issuer)} · <time datetime="${date}">${fmtDate(date)}</time></span>
+          </a>
+        </li>`,
+          )
+          .join('');
+        const badgeSection = `
+    <section class="certs__group">
+      <h2>Badges <span class="certs__count">${badges.length}</span>
+        <a class="certs__more" href="${credlyProfile}" target="_blank" rel="me noopener">All on Credly ↗</a></h2>
+      <ul class="badges__grid">${badgeCards}
+      </ul>
+    </section>`;
+        return html.replace('<!-- certificates -->', badgeSection + sections);
       },
     },
   };

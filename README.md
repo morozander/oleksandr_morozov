@@ -18,7 +18,7 @@ npm run preview  # serve the production build
 ## Layout
 
 - `src/index.html`: the link tree (links, game, quote caption)
-- `src/certificates.html`: certificate gallery, filled at build time from `src/js/certificates.js`
+- `src/certificates.html`: certificate gallery, filled at build time from `src/js/certificates.js` and `src/js/badges.js`
 - `src/js/slides.js`: slider quotes, keyed by image filename
 - `src/img/slides/`: slider stills (converted to responsive WebP at build time)
 - `src/public/`: copied as-is into `production/` (favicons, manifest, share image, certificates)
@@ -33,6 +33,8 @@ npm run preview  # serve the production build
 
 1. Put the image into `src/public/img/certificates/`. Don't rename existing files: their URLs are shared directly.
 2. Add an entry to the right group in `src/js/certificates.js`.
+
+To add a Credly badge: save the badge image (240px WebP) into `src/public/img/badges/` and add an entry with its public badge id to `src/js/badges.js`.
 
 The image will be available at
 https://morozander.github.io/oleksandr_morozov/production/img/certificates/<filename>, for example:

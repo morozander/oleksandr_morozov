@@ -1,11 +1,27 @@
 // Certificate list for certificates.html (rendered into static HTML at build time).
 // `file` is relative to src/public/ and must never be renamed: these URLs are shared directly.
 const infosec = 'Infosec IQ';
+const awsTc = 'AWS Training & Certification';
 
 export default [
   {
+    group: 'Cloud & AI',
+    items: [
+      { file: 'img/certificates/aws-certified-developer-associate_2026-11-12.jpg', title: 'AWS Certified Developer – Associate', issuer: 'Amazon Web Services', date: '2026-11-12' },
+      { file: 'img/certificates/aws-partnercast-sagemaker-unified-platform_2026-11-12.jpg', title: 'PartnerCast: SageMaker Unified Platform Deep Dive', issuer: awsTc, date: '2026-11-12' },
+      { file: 'img/certificates/aws-transform-learning-plan-partner_2026-10-13.jpg', title: 'AWS Transform Learning Plan (Partner)', issuer: awsTc, date: '2026-10-13' },
+      { file: 'img/certificates/aws-agentic-ai-foundational-learning-plan_2026-10-09.jpg', title: 'Agentic AI Foundational Learning Plan – Technical Professionals', issuer: awsTc, date: '2026-10-09' },
+      { file: 'img/certificates/claude-certified-developer-foundations_2026-09-30.jpg', title: 'Claude Certified Developer – Foundations', issuer: 'Anthropic', date: '2026-09-30' },
+      { file: 'img/certificates/aws-partner-accreditation-technical_2025-11-06.jpg', title: 'AWS Partner: Accreditation (Technical)', issuer: awsTc, date: '2025-11-06' },
+      { file: 'img/certificates/aws-certified-cloud-practitioner_2025-05-08.jpg', title: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services', date: '2025-05-08' },
+    ],
+  },
+  {
     group: 'Development',
     items: [
+      { file: 'img/certificates/udemy-ultimate-aws-developer-associate_2026-11-23.jpg', title: 'Ultimate AWS Certified Developer Associate (DVA-C02)', issuer: 'Udemy · Stephane Maarek', date: '2026-11-23' },
+      { file: 'img/certificates/udemy-ultimate-aws-cloud-practitioner_2025-02-27.jpg', title: 'Ultimate AWS Certified Cloud Practitioner (CLF-C02)', issuer: 'Udemy · Stephane Maarek', date: '2025-02-27' },
+      { file: 'img/certificates/udemy-nextjs-openai-2024_2024-08-22.jpg', title: 'Next.js & OpenAI – 2024 Edition', issuer: 'Udemy · John Smilga', date: '2024-08-22' },
       { file: 'img/certificates/nextjs14_udemy.jpeg', title: 'Next.js 14 & React – The Complete Guide', issuer: 'Udemy', date: '2024-06-18' },
       { file: 'img/certificates/Coursera-Learning-how-to-learn.jpg', title: 'Learning How to Learn', issuer: 'Coursera · Deep Teaching Solutions', date: '2023-05-21' },
     ],
@@ -47,9 +63,10 @@ export default [
     ],
   },
   {
-    group: 'English',
+    group: 'Languages',
     items: [
       { file: 'img/eng_certificates/ENGin_Certificate_1_year.jpg', title: 'One year of conversation practice', issuer: 'ENGin', date: '2024-06-27' },
+      { file: 'img/certificates/yedyni-ukrainian-grammar_2024-03-11.jpg', title: 'Ukrainian grammar course (60 hours)', issuer: 'Yedyni · Ukrainian Humanitarian Platform', date: '2024-03-11' },
       { file: 'img/eng_certificates/englishdom_upper_intermediate_18.11.23.jpg', title: 'Upper-Intermediate', issuer: 'Englishdom', date: '2023-11-18' },
       { file: 'img/certificates/Certificate-AEC_Oleksandr_Morozov.jpg', title: 'Advanced level (168 hours)', issuer: 'American English Center', date: '2023-02-15' },
     ],
