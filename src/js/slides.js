@@ -21,15 +21,15 @@ export default {
   'batman.jpg': { quote: 'Why so serious?', film: 'The Dark Knight', year: 2008 },
 
   // Ready to go: these appear once the matching still is added.
-  'matrix.jpg': { quote: 'There is no spoon.', film: 'The Matrix', year: 1999 },
+  'matrix.jpg': { quote: 'There is no spoon.', film: 'The Matrix', year: 1999, position: '20% 50%' },
   'apollo13.jpg': { quote: 'Houston, we have a problem.', film: 'Apollo 13', year: 1995 },
   'jaws.jpg': { quote: 'You’re gonna need a bigger boat.', film: 'Jaws', year: 1975 },
   'godfather.jpg': { quote: 'I’m gonna make him an offer he can’t refuse.', film: 'The Godfather', year: 1972 },
-  'gladiator.jpg': { quote: 'Are you not entertained?', film: 'Gladiator', year: 2000 },
+  'gladiator.jpg': { quote: 'Are you not entertained?', film: 'Gladiator', year: 2000, position: '95% 50%' },
   'topgun.jpg': { quote: 'I feel the need… the need for speed!', film: 'Top Gun', year: 1986 },
-  'shawshank.jpg': { quote: 'Get busy living, or get busy dying.', film: 'The Shawshank Redemption', year: 1994 },
+  'shawshank.jpg': { quote: 'Get busy living, or get busy dying.', film: 'The Shawshank Redemption', year: 1994, position: '28% 50%' },
   'interstellar.jpg': { quote: 'Mankind was born on Earth. It was never meant to die here.', film: 'Interstellar', year: 2014 },
-  'dune.jpg': { quote: 'Fear is the mind-killer.', film: 'Dune', year: 2021 },
+  'dune.jpg': { quote: 'Fear is the mind-killer.', film: 'Dune', year: 2021, position: '78% 50%' },
   'martian.jpg': { quote: 'I’m gonna have to science the s— out of this.', film: 'The Martian', year: 2015 },
   'inception.jpg': { quote: 'You mustn’t be afraid to dream a little bigger, darling.', film: 'Inception', year: 2010 },
 };
