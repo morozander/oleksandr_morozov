@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node -e \"require('node:fs').copyFileSync('index.html','dist/index.html')\"",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "npm run build && node --test test/"
   },
   "dependencies": {
     "dungeon-quest-rpg": "^1.0.1"
