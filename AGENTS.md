@@ -40,6 +40,8 @@ There is no lint script. Tests read only the built output; add assertions under 
 ├── .claude/                  # symlinks only (+ launch.json preview config)
 ├── .cursor/commands/         # symlinks only
 ├── .github/workflows/static.yml  # build + deploy to GitHub Pages
+├── .scratch/<feature>/       # local issue tracker: specs and tickets
+├── docs/agents/              # issue tracker, triage labels, domain-doc rules
 ├── index.html                # copied to dist/index.html; redirects to production/
 ├── vite.config.js            # build config: plugins, page entries
 ├── render/                   # build-time HTML rendering (certificates, case studies, testimonials), analytics
@@ -120,6 +122,20 @@ When the user invokes a command, read `.agents/commands/<name>.md` and execute i
 | Issue triage | `.agents/skills/triage/SKILL.md` |
 | Re-pitching an unclear message | `.agents/skills/wait-what/SKILL.md` |
 | Editing skills, AGENTS.md or CLAUDE.md | `.agents/skills/writing-for-agents/SKILL.md` |
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are local markdown files under `.scratch/<feature>/`, committed with the repo. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five roles, recorded as a `Status:` line in each issue file. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root, created lazily. See `docs/agents/domain.md`.
 
 ## Hard limits
 
