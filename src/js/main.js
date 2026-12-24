@@ -5,6 +5,7 @@ import '@fontsource/roboto/latin-700.css';
 import 'dungeon-quest-rpg/style.css';
 import '../styles/main.scss';
 import { initDungeonQuest } from 'dungeon-quest-rpg';
+import { initEmailLinks } from './email.js';
 import { initSlider } from './slider.js';
 
 initSlider(document.querySelector('.slider'), document.querySelector('.quote'));
@@ -16,3 +17,5 @@ game?.addEventListener('toggle', function start() {
   game.removeEventListener('toggle', start);
   initDungeonQuest();
 });
+
+initEmailLinks();

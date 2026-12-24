@@ -34,14 +34,17 @@ test('certificates page has the badges section, each badge verifiable on Credly'
   assert.ok(html.includes('href="https://www.credly.com/users/oleksandr-morozov/badges"'));
 });
 
-test('link tree has its links in order', () => {
+test('link tree has its links in order, Email me first', () => {
   const html = read('index.html');
   const nav = html.match(/<nav aria-label="Profiles">([\s\S]*?)<\/nav>/)[1];
-  const links = [...nav.matchAll(/<a [^>]*href="([^"]+)"[^>]*>[\s\S]*?<\/svg>([^<]+)<\/a>/g)].map(
-    ([, href, label]) => [label.trim(), href],
-  );
+  const links = [...nav.matchAll(/<a ([^>]*)>[\s\S]*?<\/svg>([^<]+)<\/a>/g)].map(([, attrs, label]) => [
+    label.trim(),
+    attrs.match(/href="([^"]+)"/)?.[1] ?? null,
+  ]);
   assert.deepEqual(links, [
+    ['Email me', null], // href is set at runtime, see test/email.test.js
     ['Hire me on Upwork', 'https://www.upwork.com/freelancers/~01d622d41a28d89c69'],
+    ['Case studies', 'work.html'],
     ['Security Checklist', 'https://github.com/morozander/ai-app-security-checklist'],
     ['GitHub', 'https://github.com/morozander'],
     ['Gists', 'https://gist.github.com/morozander'],
