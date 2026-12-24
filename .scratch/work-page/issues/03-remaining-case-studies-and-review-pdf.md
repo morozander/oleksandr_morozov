@@ -4,7 +4,7 @@
 
 **Blocked by:** 02 (Case studies page with the first case study).
 
-**Status:** ready-for-agent
+**Status:** done (feat/work-page 1754845)
 
 Assets in `.scratch/work-page/assets/`: `slyce.jpg`, `odp.jpg`, `security-review-page-1.png` (preferred cover for the security review), `pre-launch-security-review-sample.pdf`.
 

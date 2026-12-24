@@ -4,7 +4,7 @@
 
 **Blocked by:** 05 (Email button and new link order).
 
-**Status:** ready-for-agent
+**Status:** done (feat/work-page cb1f2a0)
 
 - [ ] Every built HTML page includes the GoatCounter script with the `https` endpoint
 - [ ] The endpoint is defined once in the source

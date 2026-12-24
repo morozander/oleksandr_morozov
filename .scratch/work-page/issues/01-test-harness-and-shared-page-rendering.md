@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done (feat/work-page 0bf4ce3)
 
 - [ ] `npm test` builds the site and runs the tests against the build output; it exits non-zero on any failure
 - [ ] Tests assert that the certificates page still renders every certificate group with its count, and the badges section

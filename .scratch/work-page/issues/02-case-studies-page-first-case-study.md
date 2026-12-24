@@ -4,7 +4,7 @@
 
 **Blocked by:** 01 (Test harness and shared page rendering).
 
-**Status:** ready-for-agent
+**Status:** done (feat/work-page 8adcd9d)
 
 - [ ] `work.html` is built at `/oleksandr_morozov/production/work.html`
 - [ ] The ShieldView case study shows title, role, problem, work and stack in plain English, about three sentences

@@ -4,7 +4,7 @@
 
 **Blocked by:** 02 (Case studies page with the first case study).
 
-**Status:** ready-for-agent
+**Status:** done (feat/work-page a1da178)
 
 - [ ] The link tree's JSON-LD parses as JSON, has `@type: Person`, and lists the expected `sameAs` profiles
 - [ ] `sitemap.xml` is valid XML and lists all three pages with canonical URLs

@@ -4,7 +4,7 @@
 
 **Blocked by:** 02 (Case studies page with the first case study).
 
-**Status:** ready-for-agent
+**Status:** done (feat/work-page 86eca12)
 
 - [ ] The link tree shows the links in the specified order; Case studies points at the case studies page
 - [ ] Clicking "Email me" opens a `mailto:` link with the owner's address, on both pages

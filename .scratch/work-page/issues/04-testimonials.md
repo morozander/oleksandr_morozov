@@ -4,7 +4,7 @@
 
 **Blocked by:** 02 (Case studies page with the first case study).
 
-**Status:** ready-for-agent
+**Status:** done (feat/work-page 8722cf9)
 
 - [ ] Four testimonials render in the specified order
 - [ ] Each shows the quote, author, title, year and a verification link
