@@ -11,7 +11,10 @@ npm install
 npm run dev      # local server with live reload
 npm run build    # production build into dist/
 npm run preview  # serve the production build
+npm test         # build, then check the built pages in dist/production/
 ```
+
+Run `npm test` before pushing. It builds the site and checks what a visitor gets: the links, the certificate groups and badges, and that shared image URLs still exist. The tests live in `test/` and read only the build output.
 
 `dist/index.html` redirects to `dist/production/`, which holds the site, so the public URLs stay under `/oleksandr_morozov/production/`.
 
@@ -19,6 +22,8 @@ npm run preview  # serve the production build
 
 - `src/index.html`: the link tree (links, game, quote caption)
 - `src/certificates.html`: certificate gallery, filled at build time from `src/js/certificates.js` and `src/js/badges.js`
+- `render/`: build-time page rendering. `render-pages.js` replaces a `<!-- name -->` marker in a page with the HTML from its render function (see `vite.config.js`); `certificates.js` renders the gallery
+- `test/`: `npm test` checks on the built site
 - `src/js/slides.js`: slider quotes, keyed by image filename
 - `src/img/slides/`: slider stills (converted to responsive WebP at build time)
 - `src/public/`: copied as-is into `production/` (favicons, manifest, share image, certificates)
