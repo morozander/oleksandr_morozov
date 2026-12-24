@@ -22,7 +22,8 @@ Run `npm test` before pushing. It builds the site and checks what a visitor gets
 
 - `src/index.html`: the link tree (links, game, quote caption)
 - `src/certificates.html`: certificate gallery, filled at build time from `src/js/certificates.js` and `src/js/badges.js`
-- `render/`: build-time page rendering. `render-pages.js` replaces a `<!-- name -->` marker in a page with the HTML from its render function (see `vite.config.js`); `certificates.js` renders the gallery
+- `src/work.html`: case studies, filled at build time from `src/js/work.js` (images in `src/img/work/`)
+- `render/`: build-time page rendering. `render-pages.js` replaces a `<!-- name -->` marker in a page with the HTML from its render function (see `vite.config.js`); `certificates.js` renders the gallery, `case-studies.js` and `testimonials.js` the case studies page, `images.js` makes responsive WebP images
 - `test/`: `npm test` checks on the built site
 - `src/js/slides.js`: slider quotes, keyed by image filename
 - `src/img/slides/`: slider stills (converted to responsive WebP at build time)
@@ -33,6 +34,13 @@ Run `npm test` before pushing. It builds the site and checks what a visitor gets
 1. Put a landscape still (at least 1920×1080, JPG) into `src/img/slides/`, for example `matrix.jpg`.
 2. Make sure `src/js/slides.js` has an entry with that filename. Several quotes are already waiting for their images.
 3. Optional: set `position` (CSS `object-position`, e.g. `'30% 50%'`) to keep the subject in frame on phones.
+
+## Add a case study
+
+1. Put a cover image (JPG or PNG, 4:3, ideally 1200px wide or more) into `src/img/work/`. It is converted to responsive WebP at build time.
+2. Add an entry to `caseStudies` in `src/js/work.js`, in display order: `title`, `role`, `problem`, `work`, `stack`, `image` (the filename), `alt`, and an optional `link`.
+
+If the image file is missing, `npm run build` fails.
 
 ## Add a certificate
 
