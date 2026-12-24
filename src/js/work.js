@@ -29,5 +29,50 @@ export const caseStudies = [
   },
 ];
 
+// source.label is the link text, so it names the testimonial and makes sense out of context.
+const linkedin = (author) => ({
+  label: `${author}'s recommendation on LinkedIn`,
+  href: 'https://www.linkedin.com/in/alexandr-morozov/',
+});
+const upwork = (label) => ({ label, href: 'https://www.upwork.com/freelancers/~01d622d41a28d89c69' });
+
+// Quotes are verbatim, including each author's spelling of Oleksandr's name; "…" marks a cut.
 /** @type {Testimonial[]} */
-export const testimonials = [];
+export const testimonials = [
+  {
+    quote:
+      "Oleksandr is not only an incredibly talented developer, but also a genuinely great person. He's hardworking, positive, dependable, and a pleasure to work with. He had a crucial role in our frontend development and always brought his best. I'd work with him again in a heartbeat.",
+    author: 'Mike Hawker',
+    title: 'Senior colleague',
+    relationship: 'worked with Oleksandr but did not manage him directly',
+    year: 2026,
+    source: linkedin('Mike Hawker'),
+  },
+  {
+    quote:
+      'As a senior developer he was successfully leading the frontend development on the team with responsibility, providing creative quality solutions on time. Oleksandr showcased on several occasions his ability to quickly learn and master new fields, topics and technologies.',
+    author: 'Yaron Schneider',
+    title: 'Lead Software Developer at Shiji',
+    relationship: 'managed Oleksandr directly',
+    year: 2024,
+    source: linkedin('Yaron Schneider'),
+  },
+  {
+    quote:
+      'I had the pleasure of working closely with Alexander for the past 2.5 years, and during this time, you consistently demonstrated an exemplary work ethic and a passion for excellence. … I highly recommend you to any organization seeking a talented and dedicated professional.',
+    author: 'Yonathan Ityel',
+    title: 'ex-CPO at Core8',
+    relationship: 'managed Oleksandr directly',
+    year: 2024,
+    source: linkedin('Yonathan Ityel'),
+  },
+  {
+    quote:
+      'Alexandr is a super contractor. Very professional with great communication. His management skills are astounding, he always went above and beyond the task.',
+    author: 'Upwork client',
+    title: '5★ review',
+    relationship: 'hired Oleksandr on Upwork',
+    year: 2018,
+    source: upwork("The 5★ review on Oleksandr's Upwork profile"),
+  },
+];
