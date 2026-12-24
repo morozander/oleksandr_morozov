@@ -43,3 +43,16 @@ test('link tree JSON-LD sameAs lists every profile, each one linked from the sit
   const linked = new Set([...hrefs(read('index.html')), ...hrefs(read('certificates.html'))]);
   for (const url of sameAs) assert.ok(linked.has(url), `${url} is linked from the site`);
 });
+
+test('sitemap.xml lists the link tree, case studies and certificates pages by canonical URL', () => {
+  const xml = read('sitemap.xml');
+  assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  assert.match(xml, /<\/urlset>\s*$/);
+  const locs = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<\/url>/g)].map(([, loc]) => loc);
+  assert.deepEqual(locs, [`${base}index.html`, `${base}work.html`, `${base}certificates.html`]);
+  // Every listed URL is a built page whose canonical link agrees.
+  for (const loc of locs) {
+    const html = read(loc.slice(base.length));
+    assert.ok(html.includes(`<link rel="canonical" href="${loc}">`), `${loc} has a matching canonical link`);
+  }
+});
