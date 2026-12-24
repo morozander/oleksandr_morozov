@@ -24,6 +24,7 @@
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: top; // portrait covers (report pages) show their top
   background: #e5e7eb;
 }
 
@@ -53,6 +54,11 @@
   margin: 14px 0 0;
   padding: 0;
   list-style: none;
+}
+
+.case__link {
+  margin: 14px 0 0;
+  font-weight: 500;
 }
 
 .case__tech {
