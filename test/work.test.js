@@ -27,3 +27,25 @@ test('case studies page has one main heading and a back link to the link tree', 
   assert.match(html, /<h1>Case studies<\/h1>/);
   assert.match(html, /<a [^>]*href="index.html"[^>]*>[^<]*Back to links<\/a>/);
 });
+
+// Each case study is an <article class="case"> on the page, in display order.
+const caseStudies = (html) => [...html.matchAll(/<article class="case"[\s\S]*?<\/article>/g)].map(([a]) => a);
+const text = (fragment) => fragment.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+
+test('case studies page lists the case studies in order, each under its own heading', () => {
+  const titles = caseStudies(read('work.html')).map((a) => text(a.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)[1]));
+  assert.deepEqual(titles, ['ShieldView AI']);
+});
+
+test('ShieldView AI case study says the role, problem, work and stack in plain English', () => {
+  const [shieldview] = caseStudies(read('work.html'));
+  const body = text(shieldview);
+  assert.match(body, /role-based access/i);
+  assert.match(body, /real-time/i);
+  assert.match(body, /evidence viewer/i);
+  assert.match(body, /MFA|multi-factor/i);
+  const stack = [...shieldview.matchAll(/<li class="case__tech">([^<]+)<\/li>/g)].map(([, t]) => t);
+  assert.deepEqual(stack, ['React', 'TypeScript', 'NestJS']);
+  const sentences = body.split(/[.!?](\s|$)/).filter((s) => s.trim().length > 20);
+  assert.ok(sentences.length >= 3 && sentences.length <= 6, `expected about three sentences, got ${sentences.length}`);
+});

@@ -3,12 +3,21 @@ import { defineConfig } from 'vite';
 import { imagetools } from 'vite-imagetools';
 import renderPages from './render/render-pages.js';
 import renderCertificates from './render/certificates.js';
+import renderCaseStudies from './render/case-studies.js';
+import renderTestimonials from './render/testimonials.js';
 
 export default defineConfig({
   root: 'src',
   base: './',
   publicDir: 'public',
-  plugins: [imagetools(), renderPages({ certificates: renderCertificates })],
+  plugins: [
+    imagetools(),
+    renderPages({
+      certificates: renderCertificates,
+      'case-studies': renderCaseStudies,
+      testimonials: renderTestimonials,
+    }),
+  ],
   build: {
     outDir: '../dist/production',
     emptyOutDir: true,
