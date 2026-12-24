@@ -1,0 +1,64 @@
+// Testimonials on work.html.
+@use 'base' as *;
+
+.testimonials {
+  display: grid;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.testimonials__heading {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.testimonial {
+  margin: 0;
+  padding: 18px 20px;
+  background: #fff;
+  border-left: 4px solid $accent;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.testimonial__quote {
+  margin: 0 0 12px;
+
+  p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+
+  p::before {
+    content: open-quote;
+  }
+
+  p::after {
+    content: close-quote;
+  }
+}
+
+.testimonial__by {
+  font-size: 0.875rem;
+  color: $ink-soft;
+}
+
+.testimonial__author {
+  color: $ink;
+}
+
+.testimonial__meta {
+  display: block;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.testimonial__source {
+  display: inline-block;
+  margin-top: 4px;
+  color: $ink-soft;
+  font-weight: 500;
+}

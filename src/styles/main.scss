@@ -120,6 +120,21 @@
   }
 }
 
+// Email me: the main call to action, a full row on wide screens.
+.links__primary {
+  grid-column: 1 / -1;
+}
+
+.link--primary {
+  font-weight: 700;
+  background: $accent;
+  border-color: $accent;
+
+  &:hover {
+    background: $ink;
+  }
+}
+
 .link__icon {
   position: absolute;
   left: 16px;

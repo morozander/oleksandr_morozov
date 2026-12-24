@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://morozander.github.io/oleksandr_morozov/production/sitemap.xml

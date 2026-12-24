@@ -1,0 +1,65 @@
+// Testimonials on the case studies page: checks the build output in dist/production only.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const out = resolve(import.meta.dirname, '../dist/production');
+const html = () => readFileSync(resolve(out, 'work.html'), 'utf8');
+
+// Each testimonial is a <figure class="testimonial"> on the page, in display order.
+const testimonials = () => [...html().matchAll(/<figure class="testimonial"[\s\S]*?<\/figure>/g)].map(([f]) => f);
+const text = (fragment) =>
+  fragment
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+const author = (figure) => text(figure.match(/<strong class="testimonial__author">([\s\S]*?)<\/strong>/)?.[1] ?? '');
+
+test('case studies page shows four testimonials, newest first', () => {
+  assert.deepEqual(testimonials().map(author), [
+    'Mike Hawker',
+    'Yaron Schneider',
+    'Yonathan Ityel',
+    'Upwork client',
+  ]);
+});
+
+test('testimonial quotes match the originals word for word', () => {
+  const quotes = testimonials().map((f) => text(f.match(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/)?.[1] ?? ''));
+  assert.deepEqual(quotes, [
+    "Oleksandr is not only an incredibly talented developer, but also a genuinely great person. He's hardworking, positive, dependable, and a pleasure to work with. He had a crucial role in our frontend development and always brought his best. I'd work with him again in a heartbeat.",
+    'As a senior developer he was successfully leading the frontend development on the team with responsibility, providing creative quality solutions on time. Oleksandr showcased on several occasions his ability to quickly learn and master new fields, topics and technologies.',
+    'I had the pleasure of working closely with Alexander for the past 2.5 years, and during this time, you consistently demonstrated an exemplary work ethic and a passion for excellence. … I highly recommend you to any organization seeking a talented and dedicated professional.',
+    'Alexandr is a super contractor. Very professional with great communication. His management skills are astounding, he always went above and beyond the task.',
+  ]);
+});
+
+test('every testimonial credits its author with title, year and a link to verify it', () => {
+  const linkedin = 'https://www.linkedin.com/in/alexandr-morozov/';
+  const upwork = 'https://www.upwork.com/freelancers/~01d622d41a28d89c69';
+  const expected = [
+    { year: '2026', href: linkedin },
+    { year: '2024', href: linkedin },
+    { year: '2024', href: linkedin },
+    { year: '2018', href: upwork },
+  ];
+  const figures = testimonials();
+  assert.equal(figures.length, expected.length);
+  figures.forEach((figure, i) => {
+    const caption = figure.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/)?.[1];
+    assert.ok(caption, `testimonial ${i + 1} has a figcaption`);
+    assert.ok(author(figure), `testimonial ${i + 1} names its author`);
+    assert.ok(text(caption.match(/class="testimonial__title">([^<]+)</)?.[1] ?? ''), `testimonial ${i + 1} has a title`);
+    assert.equal(caption.match(/<time datetime="(\d{4})">\1<\/time>/)?.[1], expected[i].year);
+    const link = caption.match(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/);
+    assert.equal(link?.[1], expected[i].href);
+    assert.match(link[2], /LinkedIn|Upwork/, 'link text says where the testimonial can be verified');
+  });
+});
+
+test('testimonials sit under their own heading', () => {
+  assert.match(html(), /<section class="testimonials" aria-labelledby="testimonials-heading">\s*<h2 id="testimonials-heading"[^>]*>[^<]+<\/h2>/);
+});

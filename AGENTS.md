@@ -21,9 +21,10 @@ npm install
 npm run dev      # local server with live reload
 npm run build    # production build into dist/
 npm run preview  # serve the production build
+npm test         # build, then check the output in dist/ (node:test, test/)
 ```
 
-There are no test or lint scripts.
+There is no lint script. Tests read only the built output; add assertions under `test/`.
 
 ## File map
 
@@ -40,11 +41,14 @@ There are no test or lint scripts.
 ├── .cursor/commands/         # symlinks only
 ├── .github/workflows/static.yml  # build + deploy to GitHub Pages
 ├── index.html                # copied to dist/index.html; redirects to production/
-├── vite.config.js            # build config, certificate HTML rendering
+├── vite.config.js            # build config: plugins, page entries
+├── render/                   # build-time HTML rendering (certificates, case studies, testimonials), analytics
+├── test/                     # npm test: checks on the built site
 └── src/
     ├── index.html            # link tree
     ├── certificates.html     # certificate gallery
-    ├── js/                   # main.js, slider.js, slides.js, certificates*.js, badges.js
+    ├── work.html             # case studies and testimonials (data in js/work.js)
+    ├── js/                   # main.js, slider.js, slides.js, certificates*.js, badges.js, work*.js, email.js
     ├── styles/               # Sass
     ├── img/slides/           # slider stills (→ responsive WebP at build)
     └── public/               # copied as-is into production/ (favicons, manifest, certificates, badges)

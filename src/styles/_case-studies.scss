@@ -1,0 +1,71 @@
+// Case study cards on work.html.
+@use 'base' as *;
+
+.cases {
+  display: grid;
+  gap: 20px;
+}
+
+.case {
+  display: grid;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+
+  @media (min-width: 720px) {
+    grid-template-columns: 340px 1fr;
+  }
+}
+
+.case__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top; // portrait covers (report pages) show their top
+  background: #e5e7eb;
+}
+
+.case__body {
+  padding: 16px 20px 20px;
+
+  p {
+    margin: 0 0 10px;
+  }
+}
+
+.case__title {
+  margin: 0 0 2px;
+  font-size: 1.3rem;
+}
+
+.case__role {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $ink-soft;
+}
+
+.case__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case__link {
+  margin: 14px 0 0;
+  font-weight: 500;
+}
+
+.case__tech {
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #fff;
+  background: $ink-soft;
+  border-radius: 999px;
+}

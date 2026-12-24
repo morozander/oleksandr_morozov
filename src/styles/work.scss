@@ -1,0 +1,29 @@
+// Case studies page (work.html). Each section has its own partial.
+@use 'base' as *;
+@use 'case-studies';
+@use 'testimonials';
+@use 'contact';
+
+.work-page {
+  background: #f3f4f6;
+}
+
+.work {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+
+  h1 {
+    margin: 8px 0 24px;
+    font-size: 2rem;
+  }
+}
+
+.work__back {
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
