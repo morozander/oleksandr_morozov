@@ -18,7 +18,7 @@
 export const caseStudies = [
   {
     title: 'ShieldView AI',
-    role: 'Full-stack engineer',
+    role: 'Senior Full Stack Engineer',
     problem:
       'Investigation teams needed one secure place to run their cases, where every person sees only what their role allows.',
     work:
@@ -29,7 +29,7 @@ export const caseStudies = [
   },
   {
     title: 'Slyce',
-    role: 'Frontend engineer',
+    role: 'Senior Full Stack Engineer',
     problem:
       'An auto loan platform needed secure sign-in and a frontend that could grow with the product.',
     work:
@@ -40,7 +40,7 @@ export const caseStudies = [
   },
   {
     title: 'ODP (Oxford Data Plan)',
-    role: 'Frontend engineer',
+    role: 'Senior Full Stack Engineer',
     problem:
       'Oxford Data Plan needed data dashboards that load fast and make its data easy to explore.',
     work:
@@ -51,7 +51,7 @@ export const caseStudies = [
   },
   {
     title: 'Pre-launch security review of an AI-built Next.js app',
-    role: 'Security reviewer',
+    role: 'Full-stack Software Engineer',
     problem:
       'Apps built quickly with AI tools often ship with security holes nobody has looked for. This is a sample review of a public open-source app built with v0.',
     work:
@@ -81,7 +81,7 @@ export const testimonials = [
       "Oleksandr is not only an incredibly talented developer, but also a genuinely great person. He's hardworking, positive, dependable, and a pleasure to work with. He had a crucial role in our frontend development and always brought his best. I'd work with him again in a heartbeat.",
     author: 'Mike Hawker',
     title: 'Senior colleague',
-    relationship: 'worked with Oleksandr but did not manage him directly',
+    relationship: 'senior to Oleksandr, did not manage him directly',
     year: 2026,
     source: linkedin('Mike Hawker'),
   },
