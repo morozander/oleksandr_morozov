@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { imagetools } from 'vite-imagetools';
+import analytics from './render/analytics.js';
 import renderPages from './render/render-pages.js';
 import renderCertificates from './render/certificates.js';
 import renderCaseStudies from './render/case-studies.js';
@@ -12,6 +13,7 @@ export default defineConfig({
   publicDir: 'public',
   plugins: [
     imagetools(),
+    analytics(),
     renderPages({
       certificates: renderCertificates,
       'case-studies': renderCaseStudies,

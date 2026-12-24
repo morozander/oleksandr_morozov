@@ -24,6 +24,7 @@ Run `npm test` before pushing. It builds the site and checks what a visitor gets
 - `src/certificates.html`: certificate gallery, filled at build time from `src/js/certificates.js` and `src/js/badges.js`
 - `src/work.html`: case studies, filled at build time from `src/js/work.js` (images in `src/img/work/`)
 - `render/`: build-time page rendering. `render-pages.js` replaces a `<!-- name -->` marker in a page with the HTML from its render function (see `vite.config.js`); `certificates.js` renders the gallery, `case-studies.js` and `testimonials.js` the case studies page, `images.js` makes responsive WebP images
+- `render/analytics.js`: GoatCounter analytics (no cookies). Holds the endpoint, adds the count script to every page, and tracks clicks on any link with `data-link="name"` as the event `name`
 - `test/`: `npm test` checks on the built site
 - `src/js/slides.js`: slider quotes, keyed by image filename
 - `src/img/slides/`: slider stills (converted to responsive WebP at build time)
