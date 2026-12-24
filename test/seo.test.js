@@ -56,3 +56,10 @@ test('sitemap.xml lists the link tree, case studies and certificates pages by ca
     assert.ok(html.includes(`<link rel="canonical" href="${loc}">`), `${loc} has a matching canonical link`);
   }
 });
+
+test('robots.txt allows crawling and points to the sitemap by absolute URL', () => {
+  const lines = read('robots.txt').split('\n').map((line) => line.trim());
+  assert.ok(lines.includes('User-agent: *'));
+  assert.ok(!lines.some((line) => /^Disallow:\s*\S/.test(line)), 'nothing is disallowed');
+  assert.ok(lines.includes(`Sitemap: ${base}sitemap.xml`));
+});
