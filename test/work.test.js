@@ -34,7 +34,12 @@ const text = (fragment) => fragment.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '
 
 test('case studies page lists the case studies in order, each under its own heading', () => {
   const titles = caseStudies(read('work.html')).map((a) => text(a.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)[1]));
-  assert.deepEqual(titles, ['ShieldView AI']);
+  assert.deepEqual(titles, [
+    'ShieldView AI',
+    'Slyce',
+    'ODP (Oxford Data Plan)',
+    'Pre-launch security review of an AI-built Next.js app',
+  ]);
 });
 
 test('ShieldView AI case study says the role, problem, work and stack in plain English', () => {
@@ -69,4 +74,26 @@ test('every case study has a lazy-loaded responsive WebP image with dimensions a
     assert.equal(attr('loading'), 'lazy');
     assert.ok(attr('alt')?.length > 5, 'image has descriptive alt text');
   }
+});
+
+const pdf = 'work/ai-app-security-review-sample.pdf';
+
+test('the sample security review PDF is published at its stable URL', () => {
+  const file = resolve(out, pdf);
+  assert.ok(existsSync(file), `${pdf} is missing from the build`);
+  assert.equal(readFileSync(file).subarray(0, 5).toString(), '%PDF-');
+});
+
+test('the security review case study links to the sample PDF with descriptive link text', () => {
+  const review = caseStudies(read('work.html')).at(-1);
+  const links = [...review.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.equal(links.length, 1);
+  const [, href, label] = links[0];
+  assert.equal(href, pdf);
+  assert.match(text(label), /sample.*security review.*PDF/i);
+});
+
+test('only the security review case study has a link', () => {
+  const [, ...others] = caseStudies(read('work.html')).reverse();
+  for (const article of others) assert.doesNotMatch(article, /<a /);
 });
