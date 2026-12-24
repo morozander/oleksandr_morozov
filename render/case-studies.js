@@ -1,13 +1,28 @@
 // Renders the case study cards for work.html from src/js/work.js.
+import { resolve } from 'node:path';
 import { caseStudies } from '../src/js/work.js';
 import { esc } from './render-pages.js';
+import { responsiveImg } from './images.js';
 
-export default function renderCaseStudies() {
-  const cards = caseStudies
-    .map(({ title, role, problem, work, stack }) => {
+const imageDir = resolve(import.meta.dirname, '../src/img/work');
+
+export default async function renderCaseStudies({ importModule }) {
+  const cards = await Promise.all(
+    caseStudies.map(async ({ title, role, problem, work, stack, image, alt }) => {
+      let img;
+      try {
+        img = await responsiveImg(importModule, resolve(imageDir, image), {
+          alt,
+          className: 'case__img',
+          sizes: '(min-width: 720px) 340px, 100vw',
+        });
+      } catch (error) {
+        throw new Error(`Case study "${title}": ${error.message}`, { cause: error });
+      }
       const tech = stack.map((t) => `<li class="case__tech">${esc(t)}</li>`).join('');
       return `
       <article class="case">
+        ${img}
         <div class="case__body">
           <h2 class="case__title">${esc(title)}</h2>
           <p class="case__role">${esc(role)}</p>
@@ -16,9 +31,9 @@ export default function renderCaseStudies() {
           <ul class="case__stack" aria-label="Technologies">${tech}</ul>
         </div>
       </article>`;
-    })
-    .join('');
+    }),
+  );
   return `
-    <section class="cases" aria-label="Case studies">${cards}
+    <section class="cases" aria-label="Case studies">${cards.join('')}
     </section>`;
 }

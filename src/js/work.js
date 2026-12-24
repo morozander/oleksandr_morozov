@@ -25,7 +25,7 @@ export const caseStudies = [
       'I built case management with role-based access, real-time updates that reach everyone on a case the moment something changes, and an evidence viewer for reviewing files in the browser. I also added AI analysis of case material and sign-in protected by multi-factor authentication (MFA).',
     stack: ['React', 'TypeScript', 'NestJS'],
     image: 'shieldview.jpg',
-    alt: 'ShieldView AI case management dashboard',
+    alt: 'ShieldView AI evidence viewer playing back surveillance video',
   },
 ];
 

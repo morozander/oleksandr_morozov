@@ -1,7 +1,7 @@
 // Case studies page (work.html): checks the build output in dist/production only.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const out = resolve(import.meta.dirname, '../dist/production');
@@ -48,4 +48,25 @@ test('ShieldView AI case study says the role, problem, work and stack in plain E
   assert.deepEqual(stack, ['React', 'TypeScript', 'NestJS']);
   const sentences = body.split(/[.!?](\s|$)/).filter((s) => s.trim().length > 20);
   assert.ok(sentences.length >= 3 && sentences.length <= 6, `expected about three sentences, got ${sentences.length}`);
+});
+
+test('every case study has a lazy-loaded responsive WebP image with dimensions and alt text', () => {
+  for (const article of caseStudies(read('work.html'))) {
+    const img = article.match(/<img [^>]*>/)?.[0];
+    assert.ok(img, 'case study has no image');
+    const attr = (name) => img.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+    assert.match(attr('src'), /\.webp$/);
+    assert.ok(existsSync(resolve(out, attr('src'))), `${attr('src')} is missing from the build`);
+    const candidates = attr('srcset').split(',').map((c) => c.trim().split(/\s+/));
+    assert.ok(candidates.length >= 2, 'srcset offers more than one size');
+    for (const [url, descriptor] of candidates) {
+      assert.match(url, /\.webp$/);
+      assert.match(descriptor, /^\d+w$/);
+      assert.ok(existsSync(resolve(out, url)), `${url} is missing from the build`);
+    }
+    assert.ok(attr('sizes'), 'srcset needs sizes');
+    assert.ok(Number(attr('width')) > 0 && Number(attr('height')) > 0, 'image has explicit width and height');
+    assert.equal(attr('loading'), 'lazy');
+    assert.ok(attr('alt')?.length > 5, 'image has descriptive alt text');
+  }
 });
