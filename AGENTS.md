@@ -39,7 +39,7 @@ There are no test or lint scripts.
 ├── .claude/                  # symlinks only (+ launch.json preview config)
 ├── .cursor/commands/         # symlinks only
 ├── .github/workflows/static.yml  # build + deploy to GitHub Pages
-├── .scratch/<feature>/       # local issue tracker: specs and tickets (git-ignored)
+├── .scratch/<feature>/       # local issue tracker: specs and tickets
 ├── docs/agents/              # issue tracker, triage labels, domain-doc rules
 ├── index.html                # copied to dist/index.html; redirects to production/
 ├── vite.config.js            # build config, certificate HTML rendering
@@ -123,7 +123,7 @@ When the user invokes a command, read `.agents/commands/<name>.md` and execute i
 
 ### Issue tracker
 
-Issues and specs are local markdown files under `.scratch/<feature>/` (git-ignored). See `docs/agents/issue-tracker.md`.
+Issues and specs are local markdown files under `.scratch/<feature>/`, committed with the repo. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
