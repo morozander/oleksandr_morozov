@@ -1,0 +1,41 @@
+// "Email me" call to action at the end of work.html.
+@use 'base' as *;
+
+.contact {
+  margin-top: 32px;
+  padding: 28px 20px;
+  text-align: center;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.contact__title {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+}
+
+.contact__text {
+  margin: 0 0 18px;
+  color: $ink-soft;
+}
+
+.contact__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 32px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: $ink;
+  text-decoration: none;
+  background: $accent;
+  border-radius: 10px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    color: #fff;
+    background: $ink;
+  }
+}
