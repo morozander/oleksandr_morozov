@@ -42,6 +42,10 @@ Run `npm test` before pushing. It builds the site and checks what a visitor gets
 
 If the image file is missing, `npm run build` fails.
 
+The sample security review PDF is served from `src/public/work/` at
+https://morozander.github.io/oleksandr_morozov/production/work/ai-app-security-review-sample.pdf.
+Don't rename it: the URL is shared directly. To update the report, replace the file under the same name.
+
 ## Add a certificate
 
 1. Put the image into `src/public/img/certificates/`. Don't rename existing files: their URLs are shared directly.
