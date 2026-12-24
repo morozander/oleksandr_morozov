@@ -16,6 +16,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'src/index.html'),
         certificates: resolve(import.meta.dirname, 'src/certificates.html'),
+        work: resolve(import.meta.dirname, 'src/work.html'),
       },
     },
   },
