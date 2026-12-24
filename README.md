@@ -43,3 +43,15 @@ https://morozander.github.io/oleksandr_morozov/production/img/certificates/<file
 - https://morozander.github.io/oleksandr_morozov/production/img/eng_certificates/englishdom_upper_intermediate_18.11.23.jpg
 
 All certificates: https://morozander.github.io/oleksandr_morozov/production/certificates.html
+
+## AI tooling
+
+Root agent instructions live in `AGENTS.md`: edit that file only.
+
+| Tool | Reads |
+|------|-------|
+| Codex / Cursor | `AGENTS.md` |
+| Claude Code | `CLAUDE.md` → `AGENTS.md` |
+| Cursor (legacy) | `.cursorrules` → `AGENTS.md` |
+
+Skills, agents and commands live under `.agents/`; `.claude/` and `.cursor/` hold only symlinks. After cloning, run `sh .agents/scripts/link.sh` if the adapters are missing. Keep `CLAUDE.md` and `.cursorrules` as symlinks.
