@@ -47,7 +47,7 @@ The sample security review PDF is served from `src/public/work/` at
 https://morozander.github.io/oleksandr_morozov/production/work/ai-app-security-review-sample.pdf.
 Don't rename it: the URL is shared directly. To update the report, replace the file under the same name.
 
-Testimonials live in `testimonials` in the same file. To show the author's photo, put a square image (at least 96px) into `src/img/testimonials/` and set `photo` to its filename. Without `photo`, a default avatar shows.
+Testimonials live in `testimonials` in the same file. To show the author's photo, put a square image (at least 96px) into `src/img/testimonials/` and set `photo` to its filename. Without `photo`, a default avatar shows. They display as a looping carousel that moves on every 10 seconds (`INTERVAL` in `render/testimonials.js`) and pauses on hover, keyboard focus or the pause button (`src/js/testimonials-carousel.js`); without JavaScript the row still scrolls sideways.
 
 ## Add a certificate
 

@@ -61,7 +61,7 @@ test('every testimonial credits its author with title, year and a link to verify
 });
 
 test('testimonials sit under their own heading', () => {
-  assert.match(html(), /<section class="testimonials" aria-labelledby="testimonials-heading">\s*<h2 id="testimonials-heading"[^>]*>[^<]+<\/h2>/);
+  assert.match(html(), /<section class="testimonials" aria-labelledby="testimonials-heading"[^>]*>\s*<h2 id="testimonials-heading"[^>]*>[^<]+<\/h2>/);
 });
 
 // Photos copied from LinkedIn where the author has one; everyone else gets the default avatar.
@@ -80,4 +80,46 @@ test('each testimonial shows its author photo, or the default avatar when there 
     return 'default';
   });
   assert.deepEqual(avatars, ['photo', 'default', 'photo', 'default']);
+});
+
+// Carousel: one testimonial at a time. The track scrolls sideways (swipe, scroll, arrow keys) even
+// without JS; the prev/next buttons and dots are in the HTML but hidden until JS wires them up.
+const section = () => html().match(/<section class="testimonials"[\s\S]*?<\/section>/)[0];
+
+test('testimonials are a carousel of slides, each labelled with its position', () => {
+  assert.match(section(), /^<section class="testimonials"[^>]* aria-roledescription="carousel"/);
+  const track = section().match(/<div class="testimonials__track"[^>]*>([\s\S]*?)<\/div>\s*<div class="testimonials__nav"/);
+  assert.ok(track, 'the slides sit in a track, followed by the controls');
+  assert.match(track[0], /^<div class="testimonials__track"[^>]* tabindex="0"/, 'the track takes keyboard focus for arrow-key scrolling');
+  const slides = [...track[1].matchAll(/<figure class="testimonial"([^>]*)>/g)].map(([, attrs]) => attrs);
+  assert.equal(slides.length, 4);
+  slides.forEach((attrs, i) => {
+    assert.match(attrs, / role="group"/);
+    assert.match(attrs, / aria-roledescription="slide"/);
+    assert.match(attrs, new RegExp(` aria-label="${i + 1} of 4"`));
+  });
+});
+
+test('carousel controls are hidden until JS runs: pause, prev, next and one dot per slide', () => {
+  const nav = section().match(/<div class="testimonials__nav"([^>]*)>([\s\S]*)<\/div>/);
+  assert.ok(nav, 'carousel has a controls bar');
+  assert.match(nav[1], / hidden/);
+  const buttons = [...nav[2].matchAll(/<button( [^>]*)>/g)].map(([, attrs]) => attrs);
+  assert.ok(buttons.every((b) => / type="button"/.test(b)), 'buttons never submit');
+  const labels = buttons.map((b) => b.match(/aria-label="([^"]+)"/)?.[1]);
+  assert.deepEqual(labels, [
+    'Pause automatic rotation',
+    'Previous testimonial',
+    'Show testimonial 1 of 4',
+    'Show testimonial 2 of 4',
+    'Show testimonial 3 of 4',
+    'Show testimonial 4 of 4',
+    'Next testimonial',
+  ]);
+  assert.match(buttons[2], / aria-current="true"/, 'the first dot starts as current');
+});
+
+test('carousel moves on by itself every 10 seconds, and loops', () => {
+  assert.match(section(), /^<section class="testimonials"[^>]* data-interval="10000"/);
+  assert.match(section(), /^<section class="testimonials"[^>]* data-loop/);
 });
