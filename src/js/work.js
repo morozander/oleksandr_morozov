@@ -10,8 +10,8 @@
  * }} CaseStudy  image: filename in src/img/work/; alt: what the image shows
  * @typedef {{
  *   quote: string, author: string, title: string, relationship: string,
- *   year: number, source: Link,
- * }} Testimonial
+ *   year: number, source: Link, photo?: string,
+ * }} Testimonial  photo: filename in src/img/testimonials/; without it a default avatar shows
  */
 
 /** @type {CaseStudy[]} */
@@ -84,6 +84,7 @@ export const testimonials = [
     relationship: 'senior to Oleksandr, did not manage him directly',
     year: 2026,
     source: linkedin('Mike Hawker'),
+    photo: 'mike-hawker.jpg',
   },
   {
     quote:
@@ -102,6 +103,7 @@ export const testimonials = [
     relationship: 'managed Oleksandr directly',
     year: 2024,
     source: linkedin('Yonathan Ityel'),
+    photo: 'yonathan-ityel.jpg',
   },
   {
     quote:

@@ -1,7 +1,7 @@
 // Testimonials on the case studies page: checks the build output in dist/production only.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const out = resolve(import.meta.dirname, '../dist/production');
@@ -62,4 +62,22 @@ test('every testimonial credits its author with title, year and a link to verify
 
 test('testimonials sit under their own heading', () => {
   assert.match(html(), /<section class="testimonials" aria-labelledby="testimonials-heading">\s*<h2 id="testimonials-heading"[^>]*>[^<]+<\/h2>/);
+});
+
+// Photos copied from LinkedIn where the author has one; everyone else gets the default avatar.
+test('each testimonial shows its author photo, or the default avatar when there is none', () => {
+  const avatars = testimonials().map((f) => {
+    const img = f.match(/<img class="testimonial__photo"[^>]*>/)?.[0];
+    if (img) {
+      const src = img.match(/ src="([^"]+)"/)[1];
+      assert.match(src, /\.webp$/, 'photo is WebP');
+      assert.ok(existsSync(resolve(out, src)), `photo ${src} is in the build`);
+      assert.match(img, / alt=""/, 'photo is decorative: the name sits next to it');
+      assert.match(img, / width="\d+" height="\d+"/);
+      return 'photo';
+    }
+    assert.match(f, /<svg class="testimonial__photo testimonial__photo--default"[^>]*aria-hidden="true"/);
+    return 'default';
+  });
+  assert.deepEqual(avatars, ['photo', 'default', 'photo', 'default']);
 });

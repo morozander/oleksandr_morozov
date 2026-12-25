@@ -40,8 +40,26 @@
 }
 
 .testimonial__by {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
   font-size: 0.875rem;
   color: $ink-soft;
+}
+
+.testimonial__photo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial__photo--default {
+  padding: 6px;
+  box-sizing: border-box;
+  background: #e4e7eb;
+  fill: #9aa3ad;
 }
 
 .testimonial__author {
