@@ -47,7 +47,6 @@ test('link tree has its links in order, Email me first', () => {
     ['Case studies', 'work.html'],
     ['Security Checklist', 'https://github.com/morozander/ai-app-security-checklist'],
     ['GitHub', 'https://github.com/morozander'],
-    ['Gists', 'https://gist.github.com/morozander'],
     ['LinkedIn', 'https://www.linkedin.com/in/alexandr-morozov/'],
     ['Telegram', 'https://t.me/Yipee_ki_yay'],
     ['Facebook', 'https://www.facebook.com/AlejandroMorozov'],
