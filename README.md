@@ -14,21 +14,45 @@ npm run preview  # serve the production build
 npm test         # build, then check the built pages in dist/production/
 ```
 
-Run `npm test` before pushing. It builds the site and checks what a visitor gets: the links, the certificate groups and badges, and that shared image URLs still exist. The tests live in `test/` and read only the build output.
+Run `npm test` before pushing. It builds the site and checks what a visitor gets: the links and their order, the certificate groups and badges, the case studies and testimonials, that shared image and PDF URLs still exist, that the email address never appears whole in the built files, the search-engine markup and the analytics script. The tests live in `test/` and read only the build output.
 
 `dist/index.html` redirects to `dist/production/`, which holds the site, so the public URLs stay under `/oleksandr_morozov/production/`.
 
 ## Layout
 
-- `src/index.html`: the link tree (links, game, quote caption)
+- `src/index.html`: the link tree (Email me button, links, game, quote caption) and the JSON-LD `Person` markup for search engines
 - `src/certificates.html`: certificate gallery, filled at build time from `src/js/certificates.js` and `src/js/badges.js`
-- `src/work.html`: case studies, filled at build time from `src/js/work.js` (images in `src/img/work/`)
+- `src/work.html`: case studies and the testimonials carousel, filled at build time from `src/js/work.js` (images in `src/img/work/` and `src/img/testimonials/`)
+- `src/js/email.js`: builds the "Email me" `mailto:` link in the browser, so the address never appears whole in the HTML or the bundle
 - `render/`: build-time page rendering. `render-pages.js` replaces a `<!-- name -->` marker in a page with the HTML from its render function (see `vite.config.js`); `certificates.js` renders the gallery, `case-studies.js` and `testimonials.js` the case studies page, `images.js` makes responsive WebP images
 - `render/analytics.js`: GoatCounter analytics (no cookies). Holds the endpoint, adds the count script to every page, and tracks clicks on any link with `data-link="name"` as the event `name`
 - `test/`: `npm test` checks on the built site
 - `src/js/slides.js`: slider quotes, keyed by image filename
 - `src/img/slides/`: slider stills (converted to responsive WebP at build time)
-- `src/public/`: copied as-is into `production/` (favicons, manifest, share image, certificates)
+- `src/public/`: copied as-is into `production/` (favicons, manifest, share image, certificates, the sample review PDF, `sitemap.xml`, `robots.txt`)
+- `.scratch/<feature>/`: specs and tickets for agent work (see `docs/agents/`)
+
+## Analytics
+
+Statistics: **https://morozander.goatcounter.com/** (sign in with the GoatCounter account).
+
+[GoatCounter](https://www.goatcounter.com/) counts page views on all three pages and these link clicks, which show up as events with these names:
+
+| Event | Link |
+|-------|------|
+| `email` | Email me, on the link tree and at the end of the case studies page |
+| `upwork` | Upwork, on the link tree |
+| `case-studies` | Case studies, on the link tree |
+
+To track another link, add `data-link="name"` to it; `render/analytics.js` turns that into a GoatCounter click event at build time. GoatCounter sets no cookies, so the site needs no consent banner. It ignores visits from `localhost`, so `npm run dev` and `npm run preview` don't show up in the statistics.
+
+## Search engines
+
+`sitemap.xml` lists the three pages. Crawlers only read `robots.txt` at the root of the domain (`morozander.github.io/robots.txt`), which this repo doesn't serve, so submit `https://morozander.github.io/oleksandr_morozov/production/sitemap.xml` in [Google Search Console](https://search.google.com/search-console) once. When you add or remove a page, update `sitemap.xml`. When you change a profile link, update the `sameAs` list in the JSON-LD in `src/index.html`; `npm test` fails until the two match.
+
+## Change the links
+
+The links are in `src/index.html`, in the `Profiles` nav. `npm test` pins their order and addresses in `test/site.test.js`, so update that list too. On wide screens the buttons below "Email me" sit in two columns; keep their number even so the last row is full. Gists is hidden for now for that reason; bring it back from git history.
 
 ## Add a slide
 
@@ -47,7 +71,13 @@ The sample security review PDF is served from `src/public/work/` at
 https://morozander.github.io/oleksandr_morozov/production/work/ai-app-security-review-sample.pdf.
 Don't rename it: the URL is shared directly. To update the report, replace the file under the same name.
 
-Testimonials live in `testimonials` in the same file. To show the author's photo, put a square image (at least 96px) into `src/img/testimonials/` and set `photo` to its filename. Without `photo`, a default avatar shows. They display as a looping carousel that moves on every 10 seconds (`INTERVAL` in `render/testimonials.js`) and pauses on hover, keyboard focus or the pause button (`src/js/testimonials-carousel.js`); without JavaScript the row still scrolls sideways.
+## Add a testimonial
+
+1. Add an entry to `testimonials` in `src/js/work.js`, newest first: `quote` (word for word), `author`, `title`, `relationship`, `year` and `source` (a link where anyone can check it).
+2. Optional: to show the author's photo, put a square image (at least 96px) into `src/img/testimonials/` and set `photo` to its filename. Without `photo`, a default avatar shows. A `photo` that points at a missing file fails the build.
+3. Update the expected lists in `test/testimonials.test.js`.
+
+The testimonials display as a looping carousel that moves on every 10 seconds (`INTERVAL` in `render/testimonials.js`). It pauses on hover, on keyboard focus and with its pause button, and starts paused for visitors who ask their system to reduce motion (`src/js/testimonials-carousel.js`). Without JavaScript the row still scrolls sideways.
 
 ## Add a certificate
 
