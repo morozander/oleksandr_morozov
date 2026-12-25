@@ -8,7 +8,7 @@ const out = resolve(import.meta.dirname, '../dist/production');
 const read = (path) => readFileSync(resolve(out, path), 'utf8');
 const endpoint = 'https://morozander.goatcounter.com/count';
 
-for (const page of ['index.html', 'work.html', 'certificates.html']) {
+for (const page of ['index.html', 'services.html', 'work.html', 'certificates.html']) {
   test(`${page} loads the GoatCounter script async over https with the morozander endpoint`, () => {
     const scripts = [...read(page).matchAll(/<script [^>]*data-goatcounter=[^>]*>/g)].map(([s]) => s);
     assert.equal(scripts.length, 1, 'one GoatCounter script');
@@ -23,8 +23,12 @@ const clickEvents = (page) =>
     .map(([a]) => a.match(/data-goatcounter-click="([^"]+)"/)?.[1])
     .filter(Boolean);
 
-test('link tree tracks clicks on Email, Upwork and Case studies', () => {
-  assert.deepEqual(clickEvents('index.html'), ['email', 'upwork', 'case-studies']);
+test('link tree tracks clicks on Email, Services, Upwork and Case studies', () => {
+  assert.deepEqual(clickEvents('index.html'), ['email', 'services', 'upwork', 'case-studies']);
+});
+
+test('services page tracks clicks on Book an Intro call, Email and Upwork', () => {
+  assert.deepEqual(clickEvents('services.html'), ['intro-call', 'email', 'upwork']);
 });
 
 test('case studies page tracks clicks on Email', () => {

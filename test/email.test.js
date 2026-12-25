@@ -32,15 +32,16 @@ test('no built file contains the address, as plain text or as mailto:', () => {
   }
 });
 
-for (const page of ['index.html', 'work.html']) {
-  test(`${page} has an Email me button that stays hidden and inert without JavaScript`, () => {
+// The Services page has two: Email me, and Book an Intro call while it stands in for the Cal.com link.
+for (const [page, count] of [['index.html', 1], ['work.html', 1], ['services.html', 2]]) {
+  test(`${page} has email links that stay hidden and inert without JavaScript`, () => {
     const html = read(page);
     const buttons = [...html.matchAll(/<a [^>]*data-email[^>]*>/g)].map(([a]) => a);
-    assert.equal(buttons.length, 1, 'one Email me button');
-    assert.doesNotMatch(buttons[0], /href=/, 'no href until the script sets it');
-    assert.match(buttons[0], /data-link="email"/);
-    const hidden = html.match(/<[a-z]+ [^>]*hidden[^>]*>(?:(?!<\/(?:li|section)>)[\s\S])*?<a [^>]*data-email/);
-    assert.ok(hidden, 'the button sits inside an element that is hidden until the script runs');
+    assert.equal(buttons.length, count, `${count} email link(s)`);
+    for (const button of buttons) assert.doesNotMatch(button, /href=/, 'no href until the script sets it');
+    assert.ok(buttons.some((b) => /data-link="email"/.test(b)), 'an Email me link tagged email');
+    const hidden = [...html.matchAll(/<[a-z]+ [^>]*hidden[^>]*>(?:(?!<\/(?:li|section)>)[\s\S])*?<a [^>]*data-email/g)];
+    assert.equal(hidden.length, count, 'each link sits inside an element that is hidden until the script runs');
   });
 }
 

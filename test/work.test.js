@@ -97,3 +97,13 @@ test('only the security review case study has a link', () => {
   const [, ...others] = caseStudies(read('work.html')).reverse();
   for (const article of others) assert.doesNotMatch(article, /<a /);
 });
+
+test('every case study has a unique anchor made from its title', () => {
+  const ids = caseStudies(read('work.html')).map((a) => a.match(/^<article class="case" id="([^"]+)"/)?.[1]);
+  assert.deepEqual(ids, [
+    'shieldview-ai',
+    'slyce',
+    'odp-oxford-data-plan',
+    'pre-launch-security-review-of-an-ai-built-next-js-app',
+  ]);
+});

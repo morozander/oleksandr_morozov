@@ -26,6 +26,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'src/index.html'),
+        services: resolve(import.meta.dirname, 'src/services.html'),
         certificates: resolve(import.meta.dirname, 'src/certificates.html'),
         work: resolve(import.meta.dirname, 'src/work.html'),
       },

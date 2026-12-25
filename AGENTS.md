@@ -49,6 +49,7 @@ There is no lint script. Tests read only the built output; add assertions under 
 └── src/
     ├── index.html            # link tree
     ├── certificates.html     # certificate gallery
+    ├── services.html         # Services, rate and the Book an Intro call button
     ├── work.html             # case studies and testimonials (data in js/work.js)
     ├── js/                   # main.js, slider.js, slides.js, certificates*.js, badges.js, work*.js, email.js
     ├── styles/               # Sass
