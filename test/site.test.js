@@ -43,7 +43,7 @@ test('link tree has its links in order, Email me first', () => {
   ]);
   assert.deepEqual(links, [
     ['Email me', null], // href is set at runtime, see test/email.test.js
-    ['Hire me on Upwork', 'https://www.upwork.com/freelancers/~01d622d41a28d89c69'],
+    ['Upwork', 'https://www.upwork.com/freelancers/~01d622d41a28d89c69'],
     ['Case studies', 'work.html'],
     ['Security Checklist', 'https://github.com/morozander/ai-app-security-checklist'],
     ['GitHub', 'https://github.com/morozander'],
