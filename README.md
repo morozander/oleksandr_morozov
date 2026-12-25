@@ -22,6 +22,7 @@ Run `npm test` before pushing. It builds the site and checks what a visitor gets
 
 - `src/index.html`: the link tree (Email me button, links, game, quote caption) and the JSON-LD `Person` markup for search engines
 - `src/certificates.html`: certificate gallery, filled at build time from `src/js/certificates.js` and `src/js/badges.js`
+- `src/services.html`: the Services, the rate, how an engagement runs and the Book an Intro call button (plain HTML, no build-time data)
 - `src/work.html`: case studies and the testimonials carousel, filled at build time from `src/js/work.js` (images in `src/img/work/` and `src/img/testimonials/`)
 - `src/js/email.js`: builds the "Email me" `mailto:` link in the browser, so the address never appears whole in the HTML or the bundle
 - `render/`: build-time page rendering. `render-pages.js` replaces a `<!-- name -->` marker in a page with the HTML from its render function (see `vite.config.js`); `certificates.js` renders the gallery, `case-studies.js` and `testimonials.js` the case studies page, `images.js` makes responsive WebP images
@@ -36,23 +37,33 @@ Run `npm test` before pushing. It builds the site and checks what a visitor gets
 
 Statistics: **https://morozander.goatcounter.com/** (sign in with the GoatCounter account).
 
-[GoatCounter](https://www.goatcounter.com/) counts page views on all three pages and these link clicks, which show up as events with these names:
+[GoatCounter](https://www.goatcounter.com/) counts page views on all four pages and these link clicks, which show up as events with these names:
 
 | Event | Link |
 |-------|------|
-| `email` | Email me, on the link tree and at the end of the case studies page |
-| `upwork` | Upwork, on the link tree |
+| `email` | Email me, on the link tree, the Services page and at the end of the case studies page |
+| `services` | Services, on the link tree |
+| `intro-call` | Book an Intro call, on the Services page |
+| `upwork` | Upwork, on the link tree and the Services page |
 | `case-studies` | Case studies, on the link tree |
 
 To track another link, add `data-link="name"` to it; `render/analytics.js` turns that into a GoatCounter click event at build time. GoatCounter sets no cookies, so the site needs no consent banner. It ignores visits from `localhost`, so `npm run dev` and `npm run preview` don't show up in the statistics.
 
 ## Search engines
 
-`sitemap.xml` lists the three pages. Crawlers only read `robots.txt` at the root of the domain (`morozander.github.io/robots.txt`), which this repo doesn't serve, so submit `https://morozander.github.io/oleksandr_morozov/production/sitemap.xml` in [Google Search Console](https://search.google.com/search-console) once. When you add or remove a page, update `sitemap.xml`. When you change a profile link, update the `sameAs` list in the JSON-LD in `src/index.html`; `npm test` fails until the two match.
+`sitemap.xml` lists the four pages. Crawlers only read `robots.txt` at the root of the domain (`morozander.github.io/robots.txt`), which this repo doesn't serve, so submit `https://morozander.github.io/oleksandr_morozov/production/sitemap.xml` in [Google Search Console](https://search.google.com/search-console) once. When you add or remove a page, update `sitemap.xml`. When you change a profile link, update the `sameAs` list in the JSON-LD in `src/index.html`; `npm test` fails until the two match.
 
 ## Change the links
 
-The links are in `src/index.html`, in the `Profiles` nav. `npm test` pins their order and addresses in `test/site.test.js`, so update that list too. On wide screens the buttons below "Email me" sit in two columns; keep their number even so the last row is full. Gists is hidden for now for that reason; bring it back from git history.
+The links are in `src/index.html`, in the `Profiles` nav. `npm test` pins their order and addresses in `test/site.test.js`, so update that list too. On wide screens the buttons below "Email me" sit in two columns; keep their number even so the last row is full.
+
+## Change the Services, rate or booking link
+
+All three are in `src/services.html`:
+
+- **Services**: one `<article class="service">` each, with links to the case studies that prove it (`work.html#<id>`; the id is the case study title in lowercase with hyphens, for example `work.html#slyce`). Keep their number even so the two-column grid stays full. `test/services.test.js` pins their names and case study links, so update it too.
+- **Rate**: the "How I work" section. Keep it the same as on Upwork.
+- **Booking link**: until the Cal.com "Intro call" event exists, "Book an Intro call" opens an email. The comment above the button says how to switch it to the Cal.com address, and `test/services.test.js` has a skipped test to turn on when you do.
 
 ## Add a slide
 

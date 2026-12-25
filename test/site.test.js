@@ -43,10 +43,12 @@ test('link tree has its links in order, Email me first', () => {
   ]);
   assert.deepEqual(links, [
     ['Email me', null], // href is set at runtime, see test/email.test.js
+    ['Services', 'services.html'],
     ['Upwork', 'https://www.upwork.com/freelancers/~01d622d41a28d89c69'],
     ['Case studies', 'work.html'],
     ['Security Checklist', 'https://github.com/morozander/ai-app-security-checklist'],
     ['GitHub', 'https://github.com/morozander'],
+    ['Gists', 'https://gist.github.com/morozander'],
     ['LinkedIn', 'https://www.linkedin.com/in/alexandr-morozov/'],
     ['Telegram', 'https://t.me/Yipee_ki_yay'],
     ['Facebook', 'https://www.facebook.com/AlejandroMorozov'],
@@ -54,6 +56,8 @@ test('link tree has its links in order, Email me first', () => {
     ['Goodreads', 'https://www.goodreads.com/morozander'],
     ['Certificates', 'certificates.html'],
   ]);
+  // On wide screens the buttons below Email me sit in two columns: an even number keeps the last row full.
+  assert.equal((links.length - 1) % 2, 0, 'an even number of buttons below Email me');
 });
 
 // Shared directly by URL: these paths must never change.
